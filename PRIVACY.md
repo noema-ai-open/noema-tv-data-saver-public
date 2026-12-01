@@ -58,6 +58,20 @@ Diagnostics include DNS resolver addresses, the physical network's Android handl
 
 The HEV configuration file in the app's private cache stores local interface addresses, MTU and loopback relay configuration, not forwarded packet contents. Android may clear cache files; the configuration is overwritten when the tunnel starts again.
 
+## Startup behaviour, autostart and reconnect / Startverhalten, Autostart und Wiederverbinden
+
+*Applies from version 1.2.14 (not yet released).*
+
+- **Autostart is off by default.** It is only switched on after you enable it under *Startup behaviour* **and** confirm a separate notice (explicit opt-in). The time of your confirmation is stored locally as proof of consent.
+- When autostart is on, the app starts its **own local VPN service** after the device starts (Android `BOOT_COMPLETED`) or after an app update (`MY_PACKAGE_REPLACED`), using the last limit you chose. It does **not** open, read, start or control other apps and does **not** change Android system settings.
+- **Reconnect automatically** (on by default, as in earlier versions) rebuilds the local limiter after network changes, and after an app update only if the limiter was on before.
+- If Android's own **always-on VPN** is set for this app in the Android settings (where the device offers it), Android starts the limiter itself; this is your choice in the system settings, not an action of the app.
+- The app never starts without the VPN permission you granted in Android's dialog and never pushes another VPN app aside. If the permission is withdrawn, the app stops and does not retry.
+- **No additional data is processed or transmitted.** The settings `autostart`, `start in background`, `reconnect`, your last limit and the consent time are stored only in the app's private storage on the device (Android backup is disabled). Nothing is sent to NOEMA AI or third parties; there is no account, analytics, advertising or tracking.
+- You can switch autostart off at any time under *Startup behaviour*; **Full Speed / VPN off** stops the limiter immediately. Uninstalling or clearing app data deletes all settings.
+
+**Deutsch (Kurzfassung):** Autostart ist ab Werk aus und wird nur nach deiner ausdrücklichen Bestätigung eingeschaltet (Zeitpunkt wird lokal gespeichert). Dann startet die App nach dem Gerätestart bzw. nach einem App-Update nur ihren eigenen lokalen VPN-Dienst mit deinem letzten Limit. Sie öffnet, liest oder steuert keine anderen Apps, ändert keine Systemeinstellungen, startet nie ohne deine VPN-Erlaubnis und verdrängt keine andere VPN-App. Es werden keine zusätzlichen Daten verarbeitet oder übertragen; alle Einstellungen bleiben nur auf dem Gerät. Abschalten jederzeit unter „Startverhalten“.
+
 ## Support reports
 
 The **Report problem** function prepares a troubleshooting report locally. Depending on the device and current session, it can contain information such as:
@@ -93,6 +107,7 @@ The app is a networking utility and is not directed specifically at children. It
 If the app's data handling or use of `VpnService` changes, this privacy policy will be updated before the changed behavior is released.
 
 - Version 1.2.12: Google system components are excluded from the local VPN path; added the "Installed apps" section.
+- Version 1.2.14 (planned, not yet released): optional autostart with explicit consent, reconnect and status display; no additional data processing or transmission (see "Startup behaviour").
 
 ## Contact
 
